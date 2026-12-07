@@ -165,11 +165,13 @@ public class ProfitTrackerOverlay extends Overlay {
                 0));
 
         // elapsed time
-        panelComponent.getChildren().add(LineComponent.builder()
-                .left("Time:")
-                .right(timeText)
-                .build());
-
+        if (ptConfig.showTimer())
+        {
+            panelComponent.getChildren().add(LineComponent.builder()
+                    .left("Time:")
+                    .right(timeText)
+                    .build());
+        }
         // Profit
         panelComponent.getChildren().add(LineComponent.builder()
                 .left("Profit:")
@@ -177,11 +179,14 @@ public class ProfitTrackerOverlay extends Overlay {
                 .build());
 
         // Profit Rate
-        panelComponent.getChildren().add(LineComponent.builder()
-                .left("Rate:")
-                .right(formattedRate)
-                .build());
-
+        if (ptConfig.showRate())
+        {
+            panelComponent.getChildren().add(LineComponent.builder()
+                    .left("Rate:")
+                    .right(formattedRate)
+                    .build());
+        }
+        
         return panelComponent.render(graphics);
     }
 
