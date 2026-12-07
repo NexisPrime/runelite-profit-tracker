@@ -192,5 +192,29 @@ public interface ProfitTrackerConfig extends Config
     {
         return true;
     }
+    
+    @ConfigItem(
+            keyName = "showTimer",
+            name = "Show timer in overlay.",
+            description = "Toggle the timer in the overlay.",
+            section = VISUAL_SETTINGS,
+            position = 8
+    )
+    default boolean showTimer()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+            keyName = "showRate",
+            name = "Show rate in overlay",
+            description = "Toggle the profit rate in the overlay.",
+            section = VISUAL_SETTINGS,
+            position = 9
+    )
+    default boolean showRate()
+    {
+        return true;
+    }
 }
 
